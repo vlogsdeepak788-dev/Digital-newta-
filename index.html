@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Newta</title>
+<style>
+:root{--wine:#762642;--gold:#d5a34a;--ink:#30232a;--muted:#766b70;--bg:#fff7f2;--line:#ead9df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--wine);color:#fff;padding:18px 16px;text-align:center}header h1{font: bold 30px Georgia,serif;margin:3px}header p{margin:4px;color:#f5dfe6}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fff;position:sticky;top:0;z-index:2;box-shadow:0 2px 10px #0000000b}
+nav button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--wine);color:white;font-weight:700;cursor:pointer}
+nav button.secondary{background:#f6e9ed;color:var(--wine);border:1px solid var(--line)}
+main{max-width:900px;margin:20px auto;padding:0 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 6px 20px #5020350b}
+h2,h3{color:var(--wine);margin-top:0}.hero{text-align:center;padding:30px 20px;background:linear-gradient(135deg,#fff,#f9e8ed)}.hero h2{font:30px Georgia,serif}.muted,.note{color:var(--muted);font-size:13px;line-height:1.55}
+label{display:block;font-weight:650;margin:12px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit}textarea{min-height:75px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.amount{padding:12px 5px;border:1px solid var(--line);background:#fff8fa;color:var(--wine);border-radius:9px;font-weight:700}.amount.active{background:var(--wine);color:#fff}
+.btn{width:100%;margin-top:15px;padding:14px}.hidden{display:none!important}.notice{padding:12px;background:#fff3d9;border-radius:10px;color:#70521b;font-size:13px}.success{background:#e9f7ee;color:#21643a}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px;border-radius:12px;background:#fbf0f3}.stat b{display:block;font-size:22px;color:var(--wine)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.tablewrap{overflow:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.amounts{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}header h1{font-size:26px}}
+</style></head>
+<body>
+<header><div style="font-size:28px">❀</div><h1>Digital Newta</h1><p>शादी का निमंत्रण • डिजिटल शगुन • आसान मेहमान सूची</p></header>
+<nav>
+<button onclick="show('guest')">मेहमान / Guest</button>
+<button class="secondary" onclick="show('organizer')">आयोजक / Organizer</button>
+<button class="secondary" onclick="show('admin')">Super Admin</button>
+</nav>
+<main>
+<section id="guest">
+<div class="panel hero"><div style="letter-spacing:3px;color:var(--gold);font-weight:700">WITH LOVE & BLESSINGS</div><h2>शुभ विवाह</h2><p>आपका आशीर्वाद और स्नेह हमारे लिए अनमोल है। डिजिटल शगुन भेजने के लिए नीचे अपनी जानकारी भरें।</p></div>
+<div class="panel"><h2>मेहमान की जानकारी</h2>
+<form id="guestForm">
+<div class="grid"><div><label>पूरा नाम *</label><input id="gname" required maxlength="100" placeholder="अपना नाम"></div><div><label>मोबाइल नंबर *</label><input id="gphone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 अंकों का नंबर"></div></div>
+<label>पूरा पता *</label><textarea id="gaddress" required maxlength="300" placeholder="मकान, मोहल्ला, शहर, राज्य"></textarea>
+<label>शगुन राशि *</label><div class="amounts"><button type="button" class="amount active" data-v="501">₹501</button><button type="button" class="amount" data-v="1100">₹1,100</button><button type="button" class="amount" data-v="2100">₹2,100</button><button type="button" class="amount" data-v="5100">₹5,100</button></div>
+<label>अपनी राशि (वैकल्पिक)</label><input id="gcustom" type="number" min="1" max="1000000" placeholder="Custom amount">
+<button class="btn" type="submit">Payment के लिए आगे बढ़ें</button>
+</form>
+<div id="checkout" class="hidden"><div class="notice"><b>Payment integration अभी configure नहीं है।</b><br>यह build सुरक्षित production payment नहीं लेता। असली payment gateway जोड़ने, server-side verification और organizer settlement setup के बाद ही payment button सक्रिय किया जाएगा।</div><p class="note">आपकी जानकारी इस demo में आयोजक की सूची में सेव नहीं होगी। Payment सफल होने का नकली दावा नहीं किया जाएगा।</p></div>
+</div></section>
+<section id="organizer" class="hidden">
+<div class="panel"><h2>आयोजक Dashboard</h2><p class="notice">Demo preview — वास्तविक login और private data storage अभी जोड़ा जाना बाकी है।</p>
+<div class="grid"><div><label>आयोजक का नाम</label><input placeholder="नाम"></div><div><label>शादी / इवेंट का नाम</label><input placeholder="उदाहरण: राहुल की शादी"></div></div>
+<label>UPI ID / Payment account reference</label><input placeholder="name@upi (अभी केवल placeholder)">
+<label>विवाह की तारीख</label><input type="date">
+<button class="btn" disabled>आयोजक अकाउंट सक्रिय करें (Gateway setup बाकी)</button>
+</div>
+<div class="panel"><h3>मेहमानों की सूची</h3><p class="note">केवल verified successful payments यहां दिखाई देने चाहिए। अभी कोई वास्तविक भुगतान या guest record नहीं है।</p><div class="tablewrap"><table><thead><tr><th>नाम</th><th>मोबाइल</th><th>पता</th><th>राशि</th><th>स्थिति</th></tr></thead><tbody><tr><td colspan="5">अभी कोई verified entry नहीं।</td></tr></tbody></table></div></div>
+</section>
+<section id="admin" class="hidden">
+<div class="panel"><h2>Super Admin Dashboard</h2><p class="notice">Demo preview — production admin authentication, database rules और audit logs अभी configure नहीं हैं।</p>
+<div class="stats"><div class="stat"><b>0</b><span>आयोजक</span></div><div class="stat"><b>0</b><span>Verified भुगतान</span></div><div class="stat"><b>₹0</b><span>कुल शगुन</span></div></div>
+<h3 style="margin-top:20px">Platform settings</h3><p class="note">भाषा: हिंदी + English<br>Cash payment: बंद<br>Guest submission: verified payment के बाद ही<br>Settlement: प्रत्येक आयोजक का अपना approved payment account</p>
+</div></section>
+</main>
+<footer>Digital Newta • Demo build • Cash payment नहीं</footer>
+<script>
+let selected=501;document.querySelectorAll('.amount').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.amount').forEach(x=>x.classList.remove('active'));b.classList.add('active');selected=Number(b.dataset.v);document.getElementById('gcustom').value=''}));
+document.getElementById('gcustom').addEventListener('input',()=>document.querySelectorAll('.amount').forEach(x=>x.classList.remove('active')));
+document.getElementById('guestForm').addEventListener('submit',e=>{e.preventDefault();if(!e.target.reportValidity())return;const p=document.getElementById('gphone').value;if(!/^[6-9]\d{9}$/.test(p)){alert('सही 10 अंकों का मोबाइल नंबर डालें');return}const amount=Number(document.getElementById('gcustom').value||selected);if(!Number.isFinite(amount)||amount<1){alert('सही राशि डालें');return}document.getElementById('checkout').classList.remove('hidden');document.getElementById('checkout').scrollIntoView({behavior:'smooth'});});
+function show(id){['guest','organizer','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
+</script></body></html>
