@@ -61,4 +61,4 @@ document.getElementById('gcustom').addEventListener('input',()=>document.querySe
 document.getElementById('guestForm').addEventListener('submit',e=>{e.preventDefault();if(!e.target.reportValidity())return;const p=document.getElementById('gphone').value;if(!/^[6-9]\d{9}$/.test(p)){alert('सही 10 अंकों का मोबाइल नंबर डालें');return}const amount=Number(document.getElementById('gcustom').value||selected);if(!Number.isFinite(amount)||amount<1){alert('सही राशि डालें');return}document.getElementById('checkout').classList.remove('hidden');document.getElementById('checkout').scrollIntoView({behavior:'smooth'});});
 function show(id){['guest','organizer','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
 </script></body></html>
-<!-- Digital Newta Update -->
+
