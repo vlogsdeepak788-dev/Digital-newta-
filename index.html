@@ -206,7 +206,40 @@ function setAmount(n){
  document.getElementById('guestAmount').value=n;
 }
 function guestDemo(){
- alert('यह अभी डेमो है। ऑनलाइन पेमेंट सुविधा चालू होने पर आप यहाँ शगुन भेज सकेंगे।');
+ alert( async function guestDemo(){
+  if(!db){ alert('Database connection नहीं है।'); return; }
+
+  const invite = new URLSearchParams(location.search).get('invite');
+  if(!invite){
+    alert('आयोजक का Invitation Link खोलें।');
+    return;
+  }
+
+  const guest_name = document.getElementById('guestName').value.trim();
+  const mobile = document.getElementById('guestMobile').value.trim();
+  const address = document.getElementById('guestAddress').value.trim();
+  const amount = Number(document.getElementById('guestAmount').value);
+
+  if(!guest_name || !mobile || !address || !amount || amount <= 0){
+    alert('सभी जानकारी सही भरें।');
+    return;
+  }
+
+  const {error} = await db.rpc('submit_guest',{
+    p_invite_code: invite,
+    p_guest_name: guest_name,
+    p_mobile: mobile,
+    p_address: address,
+    p_amount: amount
+  });
+
+  if(error){
+    alert('सेव नहीं हुआ: '+error.message);
+    return;
+  }
+
+  alert('आपकी जानकारी सफलतापूर्वक सेव हो गई। भुगतान अभी सत्यापित नहीं हुआ है।');
+ }');
 }
 </script>
 
