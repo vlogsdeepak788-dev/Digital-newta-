@@ -346,6 +346,141 @@ async function logoutUser(){
  message('authMessage','आप लॉगआउट हो गए हैं।');
 }
 
+// Digital Newta: Real Guest Form + Organizer Guest List
+
+async function guestDemo(){
+  if(!db){ alert('Database connection नहीं है।'); return; }
+
+  const invite = new URLSearchParams(location.search).get('invite');
+  if(!invite){
+    alert('कृपया आयोजक का Invitation Link खोलें।');
+    return;
+  }
+
+  const guest_name = document.getElementById('guestName').value.trim();
+  const mobile = document.getElementById('guestMobile').value.trim();
+  const address = document.getElementById('guestAddress').value.trim();
+  const amount = Number(document.getElementById('guestAmount').value);
+
+  if(!guest_name || !mobile || !address || !amount || amount <= 0){
+    alert('कृपया सभी जानकारी सही भरें।');
+    return;
+  }
+
+  const {error} = await db.rpc('submit_guest',{
+    p_invite_code: invite,
+    p_guest_name: guest_name,
+    p_mobile: mobile,
+    p_address: address,
+    p_amount: amount
+  });
+
+  if(error){
+    alert('जानकारी सेव नहीं हुई: '+error.message);
+    return;
+  }
+
+  document.querySelector('#guest .notice').textContent =
+    'आपकी जानकारी सफलतापूर्वक सेव हुई है। भुगतान अभी सत्यापित नहीं हुआ है।';
+
+  document.getElementById('guestName').value='';
+  document.getElementById('guestMobile').value='';
+  document.getElementById('guestAddress').value='';
+  document.getElementById('guestAmount').value='';
+  alert('आपकी जानकारी सेव हो गई!');
+}
+
+// Organizer Dashboard with invitation link and guest list
+async function showLoggedIn(user){
+  document.getElementById('authBox').classList.add('hidden');
+  document.getElementById('profileBox').classList.remove('hidden');
+  document.getElementById('welcome').textContent='लॉगिन: '+user.email;
+
+  const {data,error} = await db.from('organizers')
+    .select('*').eq('user_id',user.id).maybeSingle();
+
+  if(error){
+    message('profileMessage','प्रोफाइल लोड नहीं हुई: '+error.message);
+    return;
+  }
+
+  if(data){
+    document.getElementById('eventName').value=data.event_name||'';
+    document.getElementById('weddingDate').value=data.wedding_date||'';
+    document.getElementById('upiId').value=data.upi_id||'';
+  }
+
+  let panel=document.getElementById('guestManager');
+  if(!panel){
+    panel=document.createElement('div');
+    panel.id='guestManager';
+    document.getElementById('profileBox').appendChild(panel);
+  }
+
+  panel.innerHTML=`
+    <hr>
+    <h3>आपके मेहमान / Guest List</h3>
+    <p class="small">यह लिंक मेहमानों को भेजें।</p>
+    <input id="inviteLink" readonly>
+    <button class="btn gold" onclick="copyInviteLink()">Invitation Link Copy करें</button>
+    <div style="text-align:center;margin:15px">
+      <img id="inviteQR" width="180" height="180" alt="Invitation QR Code">
+    </div>
+    <hr>
+    <h3>प्राप्त मेहमानों की जानकारी</h3>
+    <div id="guestList">लोड हो रहा है...</div>
+  `;
+
+  if(data && data.invite_code){
+    const link=location.origin+location.pathname+
+      '?invite='+encodeURIComponent(data.invite_code);
+    document.getElementById('inviteLink').value=link;
+    document.getElementById('inviteQR').src=
+      'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+
+      encodeURIComponent(link);
+  }
+
+  const {data:guests,error:guestError}=await db.from('guests')
+    .select('*').eq('organizer_id',user.id)
+    .order('created_at',{ascending:false});
+
+  const list=document.getElementById('guestList');
+  list.innerHTML='';
+
+  if(guestError){
+    list.textContent='Guest List लोड नहीं हुई: '+guestError.message;
+    return;
+  }
+
+  if(!guests || guests.length===0){
+    list.textContent='अभी कोई मेहमान नहीं आया है।';
+    return;
+  }
+
+  guests.forEach(g=>{
+    const card=document.createElement('div');
+    card.className='card';
+    const p=document.createElement('p');
+    p.textContent='नाम: '+g.guest_name+
+      ' | मोबाइल: '+g.mobile+
+      ' | पता: '+g.address+
+      ' | राशि: ₹'+g.amount+
+      ' | भुगतान: '+g.payment_status;
+    card.appendChild(p);
+    list.appendChild(card);
+  });
+}
+
+async function copyInviteLink(){
+  const link=document.getElementById('inviteLink').value;
+  try{
+    await navigator.clipboard.writeText(link);
+    alert('Invitation Link Copy हो गया!');
+  }catch(e){
+    alert('लिंक को दबाकर Copy करें: '+link);
+  }
+}
+
 async function checkLogin(){
  if(!db)return;
  const {data}=await db.auth.getSession();
