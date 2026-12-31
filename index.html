@@ -60,5 +60,105 @@ let selected=501;document.querySelectorAll('.amount').forEach(b=>b.addEventListe
 document.getElementById('gcustom').addEventListener('input',()=>document.querySelectorAll('.amount').forEach(x=>x.classList.remove('active')));
 document.getElementById('guestForm').addEventListener('submit',e=>{e.preventDefault();if(!e.target.reportValidity())return;const p=document.getElementById('gphone').value;if(!/^[6-9]\d{9}$/.test(p)){alert('सही 10 अंकों का मोबाइल नंबर डालें');return}const amount=Number(document.getElementById('gcustom').value||selected);if(!Number.isFinite(amount)||amount<1){alert('सही राशि डालें');return}document.getElementById('checkout').classList.remove('hidden');document.getElementById('checkout').scrollIntoView({behavior:'smooth'});});
 function show(id){['guest','organizer','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
-</script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://xlztwnxoqsbuhsdztnkk.supabase.co";
+const SUPABASE_KEY = "YAHAN_APNI_PUBLISHABLE_KEY_PASTE_KARO";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const organizer = document.getElementById("organizer");
+
+const loginBox = document.createElement("div");
+loginBox.className = "panel";
+loginBox.innerHTML = `
+  <h2>Organizer Registration / Login</h2>
+
+  <label>पूरा नाम</label>
+  <input id="regName" placeholder="अपना नाम">
+
+  <label>मोबाइल नंबर</label>
+  <input id="regMobile" maxlength="10" placeholder="10 अंकों का नंबर">
+
+  <label>Email</label>
+  <input id="regEmail" type="email" placeholder="Email">
+
+  <label>Password</label>
+  <input id="regPassword" type="password" minlength="6" placeholder="कम से कम 6 अक्षर">
+
+  <button class="btn" id="registerBtn">नया अकाउंट बनाएँ</button>
+  <button class="btn" id="loginBtn">Login करें</button>
+  <button class="btn hidden" id="logoutBtn">Logout</button>
+
+  <p id="authMessage" class="notice">अपना अकाउंट बनाएँ या Login करें।</p>
+`;
+organizer.prepend(loginBox);
+
+const message = document.getElementById("authMessage");
+
+async function saveProfile(user) {
+  const { error } = await db.from("organizers").upsert({
+    user_id: user.id,
+    email: user.email,
+    full_name: document.getElementById("regName").value.trim(),
+    mobile: document.getElementById("regMobile").value.trim()
+  }, { onConflict: "user_id" });
+
+  if (error) throw error;
+}
+
+document.getElementById("registerBtn").onclick = async () => {
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const name = document.getElementById("regName").value.trim();
+  const mobile = document.getElementById("regMobile").value.trim();
+
+  if (!name || !/^[6-9]\d{9}$/.test(mobile) || !email || password.length < 6) {
+    message.textContent = "नाम, सही मोबाइल, Email और कम से कम 6 अक्षर का Password भरें।";
+    return;
+  }
+
+  const { data, error } = await db.auth.signUp({ email, password });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    try {
+      await saveProfile(data.user);
+      message.textContent = "Registration सफल! आपका Organizer अकाउंट बन गया।";
+    } catch (e) {
+      message.textContent = "अकाउंट बना, लेकिन प्रोफाइल सेव नहीं हुई: " + e.message;
+    }
+  } else {
+    message.textContent = "अकाउंट बना है। Email में आए Confirmation Link पर क्लिक करें, फिर Login करें।";
+  }
+};
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+
+  const { data, error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  document.getElementById("logoutBtn").classList.remove("hidden");
+  message.textContent = "Login सफल! स्वागत है " + (data.user.email || "");
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await db.auth.signOut();
+  message.textContent = "आप Logout हो गए हैं।";
+  document.getElementById("logoutBtn").classList.add("hidden");
+};
+</script></script></body></html>
 
