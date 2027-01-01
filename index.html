@@ -6,521 +6,171 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digital Newta | डिजिटल न्योता</title>
 <style>
-:root{
- --wine:#762642;--gold:#d5a34a;--bg:#fff7f2;
- --ink:#30232a;--muted:#766b70;--line:#ead9df;
-}
+:root{--wine:#762642;--gold:#d5a34a;--bg:#fff7f2;--ink:#30232a;--muted:#766b70;--line:#ead9df}
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:var(--bg);color:var(--ink)
-}
-header{
- background:var(--wine);color:white;text-align:center;
- padding:25px 15px
-}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--wine);color:white;text-align:center;padding:25px 12px}
 header h1{margin:0;font-size:29px}
-header p{margin:8px 0 0;color:#f5dce5}
-nav{
- display:flex;gap:8px;justify-content:center;
- flex-wrap:wrap;background:white;padding:12px;
- position:sticky;top:0;z-index:2;
- box-shadow:0 2px 8px #0001
-}
-nav button{
- border:1px solid var(--line);background:white;
- color:var(--wine);padding:11px 15px;
- border-radius:20px;font-weight:bold
-}
-nav button.active{background:var(--wine);color:white}
-main{max-width:720px;margin:22px auto;padding:0 14px}
-.card{
- background:white;border:1px solid var(--line);
- border-radius:16px;padding:20px;margin-bottom:16px;
- box-shadow:0 4px 15px #7626420c
-}
+header p{color:#f5dce5}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:2}
+button{border:0;border-radius:9px;padding:12px 15px;background:var(--wine);color:white;font-weight:bold;cursor:pointer}
+nav button{border-radius:20px}
+main{max-width:700px;margin:22px auto;padding:0 14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 15px #76264210}
 h2{color:var(--wine);margin-top:0}
-h3{color:var(--wine)}
 .hero{text-align:center;padding:28px 15px}
-.hero .om{font-size:36px;color:var(--gold)}
-.hero h2{font-size:27px;margin:12px 0}
-.hero p{line-height:1.7;color:var(--muted)}
-input,select{
- width:100%;padding:13px;margin:7px 0 14px;
- border:1px solid var(--line);border-radius:9px;
- font-size:16px;background:white
-}
+.hero h2{font-size:36px;color:var(--gold)}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid var(--line);border-radius:9px;font-size:16px;background:white}
 label{font-weight:bold;font-size:14px}
-.btn{
- width:100%;border:0;border-radius:9px;
- padding:14px;background:var(--wine);
- color:white;font-size:16px;font-weight:bold;
- margin-top:8px
-}
-.btn.gold{background:var(--gold);color:#30232a}
+.full{width:100%}
+.note{padding:12px;border-radius:9px;background:#fff4dc;color:#684a17;font-size:13px;line-height:1.6}
 .small{font-size:13px;color:var(--muted);line-height:1.6}
-.hidden{display:none!important}
-.amounts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.amounts button{
- border:1px solid var(--gold);background:#fffaf0;
- padding:13px;border-radius:9px;color:var(--wine);
- font-weight:bold
-}
-.notice{
- padding:12px;border-radius:9px;background:#fff4dc;
- color:#684a17;font-size:13px;line-height:1.6
-}
-.success{color:green}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 </style>
 </head>
 <body>
 
 <header>
- <h1>💐 Digital Newta</h1>
- <p>आपका डिजिटल न्योता, आपका अपना अंदाज़</p>
+<h1>Digital Newta</h1>
+<p>आपका डिजिटल न्योता, आपका अपना अंदाज़</p>
 </header>
 
 <nav>
- <button class="active" onclick="showPage('guest',this)">मेहमान / Guest</button>
- <button onclick="showPage('organizer',this)">आयोजक / Organizer</button>
- <button onclick="showPage('admin',this)">Super Admin</button>
+<button onclick="show('home')">Home</button>
+<button onclick="show('guest')">Guest</button>
+<button onclick="show('auth')">Login / Signup</button>
+<button onclick="show('organizer')">Organizer</button>
 </nav>
 
 <main>
-
-<section id="guest">
- <div class="card hero">
-  <div class="om">ॐ</div>
-  <h2>शुभ विवाह</h2>
-  <p>आपका आशीर्वाद और स्नेह हमारे लिए अनमोल है।<br>
-  डिजिटल शगुन के लिए नीचे अपनी जानकारी भरें।</p>
-  <p><b>WITH LOVE & BLESSINGS</b></p>
- </div>
-
- <div class="card">
-  <h2>मेहमान की जानकारी</h2>
-  <label>पूरा नाम / Full Name</label>
-  <input id="guestName" placeholder="अपना पूरा नाम लिखें">
-
-  <label>मोबाइल नंबर / Mobile</label>
-  <input id="guestMobile" type="tel" placeholder="मोबाइल नंबर">
-
-  <label>पूरा पता / Address</label>
-  <input id="guestAddress" placeholder="अपना पूरा पता">
-
-  <label>शगुन की राशि चुनें</label>
-  <div class="amounts">
-   <button onclick="setAmount(501)">₹501</button>
-   <button onclick="setAmount(1100)">₹1,100</button>
-   <button onclick="setAmount(2100)">₹2,100</button>
-   <button onclick="setAmount(5100)">₹5,100</button>
-  </div>
-  <label>अपनी राशि लिखें</label>
-  <input id="guestAmount" type="number" placeholder="₹ राशि">
-
-  <div class="notice">
-   ऑनलाइन भुगतान और सुरक्षित रसीद की सुविधा अभी तैयार की जा रही है।
-   फिलहाल यह फॉर्म डेमो है; जानकारी या भुगतान जमा नहीं होगा।
-  </div>
-  <button class="btn" onclick="guestDemo()">आगे बढ़ें</button>
- </div>
+<section id="home" class="card hero">
+<h2>शुभ विवाह</h2>
+<h3>WITH LOVE & BLESSINGS</h3>
+<p>आपका आशीर्वाद और स्नेह हमारे लिए अनमोल है।</p>
+<button onclick="show('guest')">मेहमान जानकारी भरें</button>
+<button onclick="show('auth')">आयोजक Login</button>
 </section>
 
-<section id="organizer" class="hidden">
- <div class="card">
-  <h2>आयोजक / Organizer</h2>
-  <p class="small">अपना अकाउंट बनाएँ या पहले से बने अकाउंट में लॉगिन करें।</p>
-
-  <div id="authBox">
-   <label>पूरा नाम</label>
-   <input id="regName" placeholder="आपका नाम">
-
-   <label>मोबाइल नंबर</label>
-   <input id="regMobile" type="tel" placeholder="मोबाइल नंबर">
-
-   <label>ईमेल</label>
-   <input id="authEmail" type="email" placeholder="Email">
-
-   <label>पासवर्ड</label>
-   <input id="authPassword" type="password" placeholder="कम से कम 6 अक्षर">
-
-   <button class="btn" onclick="registerUser()">नया अकाउंट बनाएँ</button>
-   <button class="btn gold" onclick="loginUser()">लॉगिन करें</button>
-   <p id="authMessage" class="small"></p>
-  </div>
-
-  <div id="profileBox" class="hidden">
-   <h3>आपका Organizer Dashboard</h3>
-   <p id="welcome"></p>
-   <hr>
-
-   <label>शादी / कार्यक्रम का नाम</label>
-   <input id="eventName" placeholder="जैसे: राहुल वेडिंग">
-
-   <label>शादी की तारीख</label>
-   <input id="weddingDate" type="date">
-
-   <label>अपनी UPI ID</label>
-   <input id="upiId" placeholder="example@upi">
-
-   <button class="btn" onclick="saveProfile()">प्रोफाइल सेव करें</button>
-   <p id="profileMessage" class="small"></p>
-
-   <hr>
-   <div class="notice">
-    मेहमानों की सूची, QR कोड और ऑनलाइन पेमेंट की सुविधा अभी निर्माणाधीन है।
-   </div>
-   <button class="btn gold" onclick="logoutUser()">लॉगआउट</button>
-  </div>
- </div>
+<section id="guest" class="card hidden">
+<h2>मेहमान / Guest</h2>
+<form id="guestForm">
+<label>पूरा नाम</label>
+<input id="guestName" required placeholder="अपना नाम लिखें">
+<label>मोबाइल नंबर</label>
+<input id="guestPhone" required type="tel" placeholder="मोबाइल नंबर">
+<label>पूरा पता</label>
+<textarea id="guestAddress" required placeholder="अपना पता लिखें"></textarea>
+<label>शगुन राशि (₹)</label>
+<input id="guestAmount" type="number" min="0" placeholder="राशि">
+<button class="full">जानकारी जमा करें</button>
+</form>
+<p id="guestMsg" class="small"></p>
 </section>
 
-<section id="admin" class="hidden">
- <div class="card">
-  <h2>Super Admin</h2>
-  <p>Digital Newta के मालिक के लिए कंट्रोल पैनल।</p>
-  <div class="notice">
-   यह अभी केवल डेमो स्क्रीन है। असली Super Admin लॉगिन,
-   यूजर मैनेजमेंट और सभी आयोजकों का डेटा देखने की सुविधा
-   अलग से सुरक्षित रूप से बनानी होगी।
-  </div>
- </div>
+<section id="auth" class="card hidden">
+<h2>Organizer Account</h2>
+<label>Email</label>
+<input id="email" type="email" placeholder="Email">
+<label>Password</label>
+<input id="password" type="password" placeholder="कम से कम 6 अक्षर">
+<div class="grid">
+<button onclick="signup()">Signup</button>
+<button onclick="login()">Login</button>
+</div>
+<p id="authMsg" class="small"></p>
+<button onclick="logout()">Logout</button>
 </section>
 
+<section id="organizer" class="card hidden">
+<h2>Organizer Dashboard</h2>
+<p id="userInfo">पहले Login करें।</p>
+<hr>
+<label>शादी का नाम</label>
+<input id="weddingName" placeholder="शुभ विवाह">
+<label>आयोजक का UPI ID</label>
+<input id="upi" placeholder="example@upi">
+<button class="full" onclick="saveWedding()">जानकारी सेव करें</button>
+<div id="weddingInfo"></div>
+<hr>
+<h3>Guest Records</h3>
+<button onclick="loadGuests()">मेहमानों की जानकारी देखें</button>
+<div id="guestRecords"></div>
+</section>
+
+<section class="card">
+<h2>हमारा उद्देश्य</h2>
+<p>Digital Newta के माध्यम से शादी का निमंत्रण और मेहमानों की जानकारी डिजिटल रूप में उपलब्ध कराना।</p>
+<p class="note">नोट: भुगतान तभी सीधे आयोजक के UPI में जाएगा जब मेहमान के लिए सही UPI भुगतान लिंक बनाया जाए। यह वेबसाइट अभी भुगतान की पुष्टि नहीं करती।</p>
+</section>
 </main>
 
-<footer>
- © 2026 Digital Newta | शुभ विवाह 💐
-</footer>
-
-<script>
-function showPage(id,btn){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
-}
-function setAmount(n){
- document.getElementById('guestAmount').value=n;
-}
-function guestDemo(){
- alert( async function guestDemo(){
-  if(!db){ alert('Database connection नहीं है।'); return; }
-
-  const invite = new URLSearchParams(location.search).get('invite');
-  if(!invite){
-    alert('आयोजक का Invitation Link खोलें।');
-    return;
-  }
-
-  const guest_name = document.getElementById('guestName').value.trim();
-  const mobile = document.getElementById('guestMobile').value.trim();
-  const address = document.getElementById('guestAddress').value.trim();
-  const amount = Number(document.getElementById('guestAmount').value);
-
-  if(!guest_name || !mobile || !address || !amount || amount <= 0){
-    alert('सभी जानकारी सही भरें।');
-    return;
-  }
-
-  const {error} = await db.rpc('submit_guest',{
-    p_invite_code: invite,
-    p_guest_name: guest_name,
-    p_mobile: mobile,
-    p_address: address,
-    p_amount: amount
-  });
-
-  if(error){
-    alert('सेव नहीं हुआ: '+error.message);
-    return;
-  }
-
-  alert('आपकी जानकारी सफलतापूर्वक सेव हो गई। भुगतान अभी सत्यापित नहीं हुआ है।');
- }');
-}
-</script>
+<footer>© 2027 Digital Newta | Made with Love</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://xlztwnxoqsbuhsdztnkk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_UEZFR2tjygYqclRD97Drlg_YEHPeEOj";
+const SUPABASE_URL="https://xlztwnxoqsbuhsdztnkk.supabase.co";
+const SUPABASE_KEY="sb_publishable_UEZFR2tjygYqclRD97Drlg_YEHPeEOj";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let db = null;
-
-if(window.supabase && SUPABASE_KEY !== "YAHAN_APNI_PUBLISHABLE_KEY_PASTE_KARO"){
- db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function show(id){
+document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 }
 
-function message(id,text){
- document.getElementById(id).textContent=text;
+async function signup(){
+const {error}=await db.auth.signUp({
+email:document.getElementById("email").value.trim(),
+password:document.getElementById("password").value
+});
+document.getElementById("authMsg").textContent=error?error.message:"अकाउंट बनाया गया। Email confirmation करें।";
 }
 
-async function registerUser(){
- if(!db){
-  message('authMessage','पहले Supabase Publishable Key डालें।');
-  return;
- }
- const name=document.getElementById('regName').value.trim();
- const mobile=document.getElementById('regMobile').value.trim();
- const email=document.getElementById('authEmail').value.trim();
- const password=document.getElementById('authPassword').value;
-
- if(!name||!mobile||!email||password.length<6){
-  message('authMessage','सभी जानकारी भरें। पासवर्ड कम से कम 6 अक्षर का हो।');
-  return;
- }
-
- message('authMessage','अकाउंट बनाया जा रहा है...');
- const {data,error}=await db.auth.signUp({
-  email,password,
-  options:{data:{full_name:name,mobile:mobile}}
- });
-
- if(error){
-  message('authMessage',error.message);
-  return;
- }
-
- if(data.session){
-  await saveUserProfile(data.user,name,mobile);
-  showLoggedIn(data.user);
-  message('authMessage','अकाउंट बन गया!');
- }else{
-  message('authMessage','अकाउंट बन गया। ईमेल में आए पुष्टि लिंक को खोलें, फिर लॉगिन करें।');
- }
+async function login(){
+const {data,error}=await db.auth.signInWithPassword({
+email:document.getElementById("email").value.trim(),
+password:document.getElementById("password").value
+});
+document.getElementById("authMsg").textContent=error?error.message:"Login सफल!";
+if(data.session) await checkLogin();
 }
 
-async function loginUser(){
- if(!db){
-  message('authMessage','पहले Supabase Publishable Key डालें।');
-  return;
- }
- const email=document.getElementById('authEmail').value.trim();
- const password=document.getElementById('authPassword').value;
-
- if(!email||!password){
-  message('authMessage','ईमेल और पासवर्ड भरें।');
-  return;
- }
-
- message('authMessage','लॉगिन हो रहा है...');
- const {data,error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
-  message('authMessage',error.message);
-  return;
- }
-
- const meta=data.user.user_metadata||{};
- const name=document.getElementById('regName').value.trim()||meta.full_name||'';
- const mobile=document.getElementById('regMobile').value.trim()||meta.mobile||'';
-
- const {error:profileError}=await saveUserProfile(data.user,name,mobile);
- if(profileError){
-  message('authMessage','लॉगिन हुआ, लेकिन प्रोफाइल सेव नहीं हुई: '+profileError.message);
-  return;
- }
- showLoggedIn(data.user);
-}
-
-async function saveUserProfile(user,name,mobile){
- const meta=user.user_metadata||{};
- return await db.from('organizers').upsert({
-  user_id:user.id,
-  email:user.email,
-  full_name:name||meta.full_name||'',
-  mobile:mobile||meta.mobile||''
- },{onConflict:'user_id'});
-}
-
-async function showLoggedIn(user){
- document.getElementById('authBox').classList.add('hidden');
- document.getElementById('profileBox').classList.remove('hidden');
- document.getElementById('welcome').textContent='लॉगिन: '+user.email;
-
- const {data,error}=await db.from('organizers')
-  .select('*').eq('user_id',user.id).maybeSingle();
-
- if(error){
-  message('profileMessage','प्रोफाइल लोड नहीं हुई: '+error.message);
-  return;
- }
- if(data){
-  document.getElementById('eventName').value=data.event_name||'';
-  document.getElementById('weddingDate').value=data.wedding_date||'';
-  document.getElementById('upiId').value=data.upi_id||'';
- }
-}
-
-async function saveProfile(){
- const {data:{user}}=await db.auth.getUser();
- if(!user)return;
-
- const {error}=await db.from('organizers').upsert({
-  user_id:user.id,
-  email:user.email,
-  full_name:user.user_metadata?.full_name||'',
-  mobile:user.user_metadata?.mobile||'',
-  event_name:document.getElementById('eventName').value.trim(),
-  wedding_date:document.getElementById('weddingDate').value||null,
-  upi_id:document.getElementById('upiId').value.trim()
- },{onConflict:'user_id'});
-
- message('profileMessage',error?'सेव नहीं हुआ: '+error.message:'प्रोफाइल सफलतापूर्वक सेव हो गई।');
-}
-
-async function logoutUser(){
- await db.auth.signOut();
- document.getElementById('profileBox').classList.add('hidden');
- document.getElementById('authBox').classList.remove('hidden');
- message('authMessage','आप लॉगआउट हो गए हैं।');
-}
-
-// Digital Newta: Real Guest Form + Organizer Guest List
-
-async function guestDemo(){
-  if(!db){ alert('Database connection नहीं है।'); return; }
-
-  const invite = new URLSearchParams(location.search).get('invite');
-  if(!invite){
-    alert('कृपया आयोजक का Invitation Link खोलें।');
-    return;
-  }
-
-  const guest_name = document.getElementById('guestName').value.trim();
-  const mobile = document.getElementById('guestMobile').value.trim();
-  const address = document.getElementById('guestAddress').value.trim();
-  const amount = Number(document.getElementById('guestAmount').value);
-
-  if(!guest_name || !mobile || !address || !amount || amount <= 0){
-    alert('कृपया सभी जानकारी सही भरें।');
-    return;
-  }
-
-  const {error} = await db.rpc('submit_guest',{
-    p_invite_code: invite,
-    p_guest_name: guest_name,
-    p_mobile: mobile,
-    p_address: address,
-    p_amount: amount
-  });
-
-  if(error){
-    alert('जानकारी सेव नहीं हुई: '+error.message);
-    return;
-  }
-
-  document.querySelector('#guest .notice').textContent =
-    'आपकी जानकारी सफलतापूर्वक सेव हुई है। भुगतान अभी सत्यापित नहीं हुआ है।';
-
-  document.getElementById('guestName').value='';
-  document.getElementById('guestMobile').value='';
-  document.getElementById('guestAddress').value='';
-  document.getElementById('guestAmount').value='';
-  alert('आपकी जानकारी सेव हो गई!');
-}
-
-// Organizer Dashboard with invitation link and guest list
-async function showLoggedIn(user){
-  document.getElementById('authBox').classList.add('hidden');
-  document.getElementById('profileBox').classList.remove('hidden');
-  document.getElementById('welcome').textContent='लॉगिन: '+user.email;
-
-  const {data,error} = await db.from('organizers')
-    .select('*').eq('user_id',user.id).maybeSingle();
-
-  if(error){
-    message('profileMessage','प्रोफाइल लोड नहीं हुई: '+error.message);
-    return;
-  }
-
-  if(data){
-    document.getElementById('eventName').value=data.event_name||'';
-    document.getElementById('weddingDate').value=data.wedding_date||'';
-    document.getElementById('upiId').value=data.upi_id||'';
-  }
-
-  let panel=document.getElementById('guestManager');
-  if(!panel){
-    panel=document.createElement('div');
-    panel.id='guestManager';
-    document.getElementById('profileBox').appendChild(panel);
-  }
-
-  panel.innerHTML=`
-    <hr>
-    <h3>आपके मेहमान / Guest List</h3>
-    <p class="small">यह लिंक मेहमानों को भेजें।</p>
-    <input id="inviteLink" readonly>
-    <button class="btn gold" onclick="copyInviteLink()">Invitation Link Copy करें</button>
-    <div style="text-align:center;margin:15px">
-      <img id="inviteQR" width="180" height="180" alt="Invitation QR Code">
-    </div>
-    <hr>
-    <h3>प्राप्त मेहमानों की जानकारी</h3>
-    <div id="guestList">लोड हो रहा है...</div>
-  `;
-
-  if(data && data.invite_code){
-    const link=location.origin+location.pathname+
-      '?invite='+encodeURIComponent(data.invite_code);
-    document.getElementById('inviteLink').value=link;
-    document.getElementById('inviteQR').src=
-      'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+
-      encodeURIComponent(link);
-  }
-
-  const {data:guests,error:guestError}=await db.from('guests')
-    .select('*').eq('organizer_id',user.id)
-    .order('created_at',{ascending:false});
-
-  const list=document.getElementById('guestList');
-  list.innerHTML='';
-
-  if(guestError){
-    list.textContent='Guest List लोड नहीं हुई: '+guestError.message;
-    return;
-  }
-
-  if(!guests || guests.length===0){
-    list.textContent='अभी कोई मेहमान नहीं आया है।';
-    return;
-  }
-
-  guests.forEach(g=>{
-    const card=document.createElement('div');
-    card.className='card';
-    const p=document.createElement('p');
-    p.textContent='नाम: '+g.guest_name+
-      ' | मोबाइल: '+g.mobile+
-      ' | पता: '+g.address+
-      ' | राशि: ₹'+g.amount+
-      ' | भुगतान: '+g.payment_status;
-    card.appendChild(p);
-    list.appendChild(card);
-  });
-}
-
-async function copyInviteLink(){
-  const link=document.getElementById('inviteLink').value;
-  try{
-    await navigator.clipboard.writeText(link);
-    alert('Invitation Link Copy हो गया!');
-  }catch(e){
-    alert('लिंक को दबाकर Copy करें: '+link);
-  }
+async function logout(){
+await db.auth.signOut();
+document.getElementById("userInfo").textContent="पहले Login करें।";
+document.getElementById("authMsg").textContent="Logout हो गया।";
 }
 
 async function checkLogin(){
- if(!db)return;
- const {data}=await db.auth.getSession();
- if(data.session) await showLoggedIn(data.session.user);
+const {data}=await db.auth.getSession();
+if(data.session){
+document.getElementById("userInfo").textContent="Login: "+data.session.user.email;
+}
 }
 checkLogin();
-</script>
 
+document.getElementById("guestForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const msg=document.getElementById("guestMsg");
+msg.textContent="जानकारी जमा करने के लिए आयोजक का निमंत्रण लिंक आवश्यक है।";
+});
+
+async function saveWedding(){
+const {data}=await db.auth.getSession();
+if(!data.session){alert("पहले Login करें");return;}
+const name=document.getElementById("weddingName").value.trim();
+const upi=document.getElementById("upi").value.trim();
+if(!name){alert("शादी का नाम लिखें");return;}
+localStorage.setItem("wedding_"+data.session.user.id,JSON.stringify({name,upi}));
+document.getElementById("weddingInfo").textContent="जानकारी इस ब्राउज़र में सेव हुई।";
+}
+
+async function loadGuests(){
+alert("Guest database और सुरक्षित access policy तैयार होने के बाद यह सुविधा चालू होगी।");
+}
+</script>
 </body>
 </html>
+
